@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:featurely.ai)",
+      "WebFetch(domain:krishnanamasivayam.substack.com)",
+      "WebFetch(domain:www.linkedin.com)",
+      "Bash(npm --version)",
+      "Read(//private/tmp/**)",
+      "Bash(rm -rf featurely-scaffold)",
+      "Bash(npx -y create-next-app@latest featurely-scaffold --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --yes)",
+      "Bash(tail -30 /Users/tsn/.npm/_logs/2026-06-12T07_07_23_419Z-debug-0.log)",
+      "Bash(npm install *)",
+      "Bash(rsync -a /tmp/featurely-scaffold/ /Users/tsn/Documents/featurely_website_redesign/)",
+      "Bash(curl -sL https://featurely.ai/)",
+      "Bash(curl -sL -o public/brand/featurely-logo-color.svg https://d3dg8v9oyvmkaf.cloudfront.net/logo/Featurely-logo-color.svg)",
+      "Bash(curl -sL -o public/brand/logo-256.png \"https://cdn.prod.website-files.com/68c0920ab5c781586cfd0574/6918532b99405a86627ea3aa_logo-black-256.png\")",
+      "Bash(sed 's/fill=\"#000000\"/fill=\"#F2EFE9\"/g' public/brand/featurely-logo-color.svg)",
+      "Bash(sed -i '' 's/\"name\": \"featurely-scaffold\"/\"name\": \"featurely-website\"/' package.json)",
+      "Bash(rm -rf /tmp/featurely-scaffold)",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:4173/)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(kill 10800)",
+      "Bash(npx -y lighthouse http://localhost:4173 --quiet --chrome-flags=\"--headless=new\" --output=json --output-path=/tmp/lh.json --only-categories=performance,accessibility,best-practices,seo)",
+      "Bash(node -e \"const r=require\\('/tmp/lh.json'\\); for \\(const [k,v] of Object.entries\\(r.categories\\)\\) console.log\\(k, Math.round\\(v.score*100\\)\\); console.log\\('LCP', r.audits['largest-contentful-paint'].displayValue, '| CLS', r.audits['cumulative-layout-shift'].displayValue, '| TBT', r.audits['total-blocking-time'].displayValue\\);\")",
+      "Bash(pkill -f \"next start\")",
+      "Bash(npx -y lighthouse http://localhost:4173 --quiet --chrome-flags=\"--headless=new\" --output=json --output-path=/tmp/lh2.json --only-categories=performance,accessibility,best-practices,seo)",
+      "Bash(node -e \"const r=require\\('/tmp/lh2.json'\\); for \\(const [k,v] of Object.entries\\(r.categories\\)\\) console.log\\(k, Math.round\\(v.score*100\\)\\);\")",
+      "Bash(lsof -nP -iTCP:4173 -sTCP:LISTEN)",
+      "Bash(curl -s http://localhost:4173/)",
+      "Bash(kill 10995)",
+      "Bash(npx -y lighthouse http://localhost:4173 --quiet --chrome-flags=\"--headless=new\" --output=json --output-path=/tmp/lh3.json --only-categories=performance,accessibility,best-practices,seo)",
+      "Bash(node -e \"const r=require\\('/tmp/lh3.json'\\); for \\(const [k,v] of Object.entries\\(r.categories\\)\\) console.log\\(k, Math.round\\(v.score*100\\)\\); for \\(const ref of [].concat\\(r.categories.accessibility.auditRefs, r.categories['best-practices'].auditRefs\\)\\) { const a=r.audits[ref.id]; if \\(a.score!==null && a.score<1\\) console.log\\('FAIL:', a.id\\); }\")",
+      "Bash(kill 11328)",
+      "WebFetch(domain:www.thine.com)"
+    ]
+  }
+}
