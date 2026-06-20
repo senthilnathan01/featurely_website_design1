@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useViewMode, type ViewMode } from "./ViewMode";
+import { lenisRef } from "@/lib/lenisRef";
 
 const MODES: ViewMode[] = ["human", "agent"];
 
@@ -12,16 +13,28 @@ export default function AgentToggle() {
   // The toggle lives in the footer. Switching modes changes the page height a
   // lot (the human page is far taller), so a stale pixel offset would dump the
   // user mid-page. After the new view commits, snap them back to the end — to
-  // the toggle — where they left off. Skip the initial mount. (scrollIntoView
-  // works with Lenis, which syncs to the resulting position.)
+  // the toggle — where they left off. Skip the initial mount.
+  //
+  // Lenis must be driven directly: on a height change its scroll limit is stale,
+  // so we resize() it first (otherwise scrollTo clamps to the old/zero limit),
+  // then jump with force so it overrides any in-flight scroll.
   useEffect(() => {
     if (firstRun.current) {
       firstRun.current = false;
       return;
     }
-    const snapToFooter = () => document.querySelector("footer")?.scrollIntoView({ block: "end" });
-    const raf = requestAnimationFrame(snapToFooter);
-    const timer = setTimeout(snapToFooter, 150); // fallback for heavier mounts
+    const snapToEnd = () => {
+      const lenis = lenisRef.current;
+      const end = document.documentElement.scrollHeight;
+      if (lenis) {
+        lenis.resize();
+        lenis.scrollTo(end, { immediate: true, force: true });
+      } else {
+        window.scrollTo({ top: end, behavior: "auto" });
+      }
+    };
+    const raf = requestAnimationFrame(snapToEnd);
+    const timer = setTimeout(snapToEnd, 180); // fallback once heavier content has laid out
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(timer);

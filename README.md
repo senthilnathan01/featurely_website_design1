@@ -1,5 +1,7 @@
 # Featurely — Marketing Site Redesign
 
+Live site: https://featurely-website-design1.vercel.app
+
 Single long-scroll marketing site for [Featurely AI](https://featurely.ai) ("Synthetic Human as a Service"), built around a scroll-linked assembly sequence: a synthetic human composes itself from behavioral layers as the visitor scrolls — signals → named drivers → causal model → population → one explainable decision.
 
 **Stack:** Next.js 16 (App Router) · React 19 · Tailwind CSS v4 · Framer Motion 12 · Lenis (smooth scroll) · Geist font · TypeScript

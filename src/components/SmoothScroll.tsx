@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
+import { lenisRef } from "@/lib/lenisRef";
 
 /**
  * Inertial smooth scrolling via Lenis. Lenis drives the *real* document scroll
@@ -20,6 +21,7 @@ export default function SmoothScroll() {
       smoothWheel: true,
       touchMultiplier: 1.6,
     });
+    lenisRef.current = lenis;
 
     let frame = 0;
     const raf = (time: number) => {
@@ -45,6 +47,7 @@ export default function SmoothScroll() {
       cancelAnimationFrame(frame);
       document.removeEventListener("click", onClick);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
 

@@ -18,8 +18,9 @@ function Avatar({ name, image }: { name: string; image: string }) {
       <Image
         src={image}
         alt={`Portrait of ${name}`}
-        width={64}
-        height={64}
+        width={160}
+        height={160}
+        quality={90}
         className="h-16 w-16 rounded-full object-cover ring-1 ring-line"
       />
     );
